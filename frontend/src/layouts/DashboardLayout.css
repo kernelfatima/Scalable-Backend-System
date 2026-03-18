@@ -1,0 +1,21 @@
+.dashboard-root {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.dashboard-main {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg-dark);
+}
+
+.dashboard-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 28px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-content { padding: 70px 16px 24px; }
+}

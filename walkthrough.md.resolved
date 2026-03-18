@@ -1,0 +1,172 @@
+# Complete API Testing Guide (Postman)
+
+This guide walks you through testing the entire backend flow of your scalable e-commerce API, from basic health checks to fulfilling an order. It covers both successful paths and expected errors to verify your business logic and security.
+
+> [!IMPORTANT]
+> **Before you begin:** Ensure your Node.js server is running (`npm start` or `npm run dev`) and connected to your PostgreSQL database. All requests are made to `http://localhost:3000`.
+
+---
+
+## Stage 1: The Basics (No Auth Required)
+
+### 1. System Health Check
+Verify your server is alive and responding.
+- **Method:** `GET`
+- **URL:** `http://localhost:3000/api/health`
+- **Expected:** `200 OK` with a success message.
+
+---
+
+## Stage 2: Authentication & Authorization
+
+### 2. Login as Admin
+Get your "keycard" to access protected routes.
+- **Method:** `POST`
+- **URL:** `http://localhost:3000/api/auth/login`
+- **Body (JSON):**
+  ```json
+  {
+    "email": "admin@example.com",
+    "password": "Admin@1234"
+  }
+  ```
+- **Expected:** `200 OK`. 
+- **Action:** Copy the long string inside the `accessToken` field from the response.
+
+> [!TIP]
+> **For all following steps:** Go to the **Authorization** tab in Postman, select **Bearer Token**, and paste the `accessToken` you just copied. Your token expires in 15 minutes!
+
+---
+
+## Stage 3: Catalog Management (Admin Only)
+
+### 3. Fetch Existing Categories
+See what categories the database seed script loaded.
+- **Method:** `GET`
+- **URL:** `http://localhost:3000/api/categories`
+- **Auth:** Bearer Token
+- **Expected:** `200 OK` with an array of categories (Electronics, Clothing, Books, etc.).
+- **Action:** Copy the `"id"` of any category (e.g., Electronics).
+
+### 4. Create a Category (Testing Validation)
+Test what happens when you send invalid data.
+- **Method:** `POST`
+- **URL:** `http://localhost:3000/api/categories`
+- **Auth:** Bearer Token
+- **Body (JSON):**
+  ```json
+  {
+    "name": "Toys",
+    "description": "Fun stuff"
+  }
+  ```
+- **Expected:** `400 Bad Request` (`"description" is not allowed`). This proves `Joi` validation is working!
+
+### 5. Create a Category (Testing Duplicates)
+Test what happens when you try to create a category that already exists.
+- **Method:** `POST`
+- **URL:** `http://localhost:3000/api/categories`
+- **Auth:** Bearer Token
+- **Body (JSON):**
+  ```json
+  {
+    "name": "Books"
+  }
+  ```
+- **Expected:** `409 Conflict` (`A category with this name already exists`). This proves database constraints are working!
+
+### 6. Create a New Category (Success)
+- **Method:** `POST`
+- **URL:** `http://localhost:3000/api/categories`
+- **Auth:** Bearer Token
+- **Body (JSON):**
+  ```json
+  {
+    "name": "Toys & Games"
+  }
+  ```
+- **Expected:** `201 Created`.
+
+---
+
+## Stage 4: Inventory Management (Admin Only)
+
+### 7. Create a Product
+Add an item to the catalog.
+- **Method:** `POST`
+- **URL:** `http://localhost:3000/api/products`
+- **Auth:** Bearer Token
+- **Body (JSON):** *(Replace `<category_id>` with the ID you copied in Step 3)*
+  ```json
+  {
+    "name": "Nintendo Switch",
+    "description": "Hybrid game console",
+    "price": 299.99,
+    "stock": 10,
+    "categoryId": "<category_id>"
+  }
+  ```
+- **Expected:** `201 Created`.
+- **Action:** Copy the `"id"` of the product from the response.
+
+### 8. Fetch Products (Pagination Test)
+Verify the product was saved and test pagination.
+- **Method:** `GET`
+- **URL:** `http://localhost:3000/api/products?page=1&limit=5`
+- **Auth:** Bearer Token
+- **Expected:** `200 OK`. You should see your newly created product in the list.
+
+---
+
+## Stage 5: E-Commerce Flow (Creating an Order)
+
+### 9. Place an Order
+Simulate a user buying the product you just created.
+- **Method:** `POST`
+- **URL:** `http://localhost:3000/api/orders`
+- **Auth:** Bearer Token
+- **Body (JSON):** *(Replace `<product_id>` with the ID you copied in Step 7)*
+  ```json
+  {
+    "items": [
+      { "productId": "<product_id>", "quantity": 1 }
+    ]
+  }
+  ```
+  *(Note: Price and Totals are excluded because the backend calculates them securely!)*
+- **Expected:** `201 Created`.
+- **Action:** Copy the `"id"` of the Order from the response.
+
+---
+
+## Stage 6: The Fulfillment Lifecycle (Admin Only)
+
+Your system uses a strict State Machine. Orders start as `pending`.
+
+### 10. Update Status: Pending -> Shipped (Testing Logic Failure)
+Try to skip a step in the fulfillment process.
+- **Method:** `PATCH`
+- **URL:** `http://localhost:3000/api/orders/<order_id>/status`
+- **Auth:** Bearer Token
+- **Body (JSON):**
+  ```json
+  {
+    "status": "shipped"
+  }
+  ```
+- **Expected:** `400 Bad Request` (`Cannot transition order from 'pending' to 'shipped'`). This proves your state machine logic works!
+
+### 11. Complete the Lifecycle
+Follow the correct transition path. Use the exact same request format as Step 10, but change the status in the body sequentially.
+
+**A. Confirm the Order:**
+- Body: `{ "status": "confirmed" }` -> **Expected:** `200 OK`
+
+**B. Ship the Order:**
+- Body: `{ "status": "shipped" }` -> **Expected:** `200 OK`
+
+**C. Deliver the Order:**
+- Body: `{ "status": "delivered" }` -> **Expected:** `200 OK`
+
+---
+🎉 **Congratulations!** If you reach this point, you have tested thousands of lines of code governing authentication, routing, validation, database operations, mathematical calculations, and business logic mapping perfectly.

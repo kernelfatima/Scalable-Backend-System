@@ -1,0 +1,5 @@
+[dotenv@17.3.1] injecting env (13) from .env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+auth:OK
+products:OK
+orders:OK
+app:OK

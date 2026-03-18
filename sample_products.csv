@@ -1,0 +1,11 @@
+Name,Price,Stock,Category,ImageURL,SKU,Description
+PlayStation 5 Console,499.99,25,Electronics,https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500&q=80,SONY-PS5,Next-gen gaming console with ultra-high speed SSD and immersive custom silicon.
+Leather Messenger Bag,129.50,12,Clothing,https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80,BAG-LTR-01,Premium genuine leather messenger bag perfect for daily commuting.
+Smart Home Security Camera,89.99,50,Electronics,https://images.unsplash.com/photo-1557881005-cb60d4daed17?w=500&q=80,CAM-SMART-01,1080p HD indoor/outdoor security camera with motion detection and 2-way audio.
+The Pragmatic Programmer,35.00,100,Books,https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500&q=80,BK-PRG-01,Your journey to mastery in software development.
+Stainless Steel Water Bottle,24.99,80,Home & Garden,https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&q=80,BOT-STL-32,32oz vacuum insulated stainless steel water bottle keeps drinks cold for 24h.
+Mechanical Keyboard Switch Tester,19.99,60,Electronics,https://images.unsplash.com/photo-1595225476474-87563907a212?w=500&q=80,KEY-TST-01,Test 9 different Cherry MX switches before committing to a full keyboard.
+Organic Cotton T-Shirt,29.99,150,Clothing,https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80,TSH-ORG-01,Ultra-soft 100% organic cotton classic fit t-shirt.
+Noise Cancelling Earbuds,149.99,35,Electronics,https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&q=80,EAR-NC-001,Premium true wireless earbuds with active noise cancellation.
+Indoor Succulent Garden,45.00,15,Home & Garden,https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500&q=80,PLT-SUC-01,A beautiful arrangement of 5 low-maintenance indoor succulents in a ceramic pot.
+Clean Architecture,42.50,40,Books,https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=500&q=80,BK-CLN-01,A Craftsman's Guide to Software Structure and Design by Robert C. Martin.
